@@ -1,0 +1,45 @@
+# BTVS - Sistem Manajemen Kos (Laravel + MySQL, localhost)
+
+Paket ini berisi **kode aplikasi (overlay)** yang ditempel ke project Laravel baru.
+Komposer/Laravel tidak ikut dibundel, jadi buat project dasarnya dulu.
+
+## Yang dibutuhkan
+PHP 8.2+, Composer, MySQL (XAMPP / Laragon), VS Code.
+
+## Langkah (di terminal VS Code)
+1. Buat project Laravel:
+   composer create-project laravel/laravel btvs
+   cd btvs
+2. Salin isi folder ini ke dalam folder `btvs` (timpa file yang sama):
+   app/, database/, resources/, routes/web.php
+   (`routes/web.php` dan `app/Models/User.php` akan menimpa bawaan Laravel.)
+3. Nyalakan MySQL di XAMPP/Laragon, lalu buat database kosong `btvs_kos`
+   (phpMyAdmin -> New -> btvs_kos, collation utf8mb4_unicode_ci).
+4. Buka `.env`, ganti bagian DB sesuai `env-contoh.txt`.
+5. Jalankan:
+   php artisan migrate --seed
+   php artisan storage:link
+   php artisan serve
+6. Buka http://localhost:8000
+
+### Alternatif tanpa migrate
+Import `database/sql/btvs_kos.sql` lewat phpMyAdmin, lalu lewati `php artisan migrate`
+(tetap jalankan `storage:link` dan `serve`). Jangan pakai keduanya sekaligus.
+
+## Akun demo (password: password123)
+- Pemilik: admin@btvs.test
+- Penghuni: budi@btvs.test
+
+## 7 fitur
+1. Login/logout + hak akses berbasis peran (pemilik / penghuni)
+2. Dashboard (statistik pemilik, ringkasan penghuni)
+3. Manajemen kamar + status (kosong / terisi / perawatan)
+4. Halaman publik ketersediaan kamar untuk calon penghuni (filter status, harga, fasilitas)
+5. Data penghuni + KTP terpusat (membuat akun login, otomatis set status kamar)
+6. Keluhan: penghuni mengajukan & lihat riwayat; pemilik ubah status + tanggapan
+7. Pengumuman & tata tertib (kelola oleh pemilik, tampil di halaman publik & dashboard penghuni)
+
+## Catatan
+- Kode belum saya jalankan langsung (lingkungan saya tidak memiliki PHP), jadi jika ada error saat
+  `migrate`/`serve`, kirimkan pesan error-nya dan saya perbaiki.
+- Ubah password demo sebelum dipakai di hosting sungguhan.
