@@ -45,5 +45,7 @@ Import `database/sql/btvs_kos.sql` lewat phpMyAdmin, lalu lewati `php artisan mi
 ## Catatan
 - Setelah menambahkan fitur, jalankan `php artisan migrate` agar tabel permohonan/pembayaran dan profil pendaftaran tersedia.
 - Deploy Vercel akan menjalankan migrasi Laravel saat cold start sebelum menerima request.
+- Untuk Vercel, gunakan database MySQL/MariaDB online yang persisten, bukan SQLite lokal atau `/tmp`. Tambahkan `DB_CONNECTION=mysql`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di Project Settings → Environment Variables, lalu deploy ulang.
+- Vercel menggunakan filesystem sementara. Data yang disimpan ke SQLite di sana dapat hilang atau berbeda antar-instance; pendaftaran jangan digunakan sebelum koneksi database online terpasang.
 - Jika memakai SQL manual, impor `database/sql/btvs_kos.sql` yang sudah mencakup tabel fitur baru.
 - Ubah password demo sebelum dipakai di hosting sungguhan.
