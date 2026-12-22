@@ -23,7 +23,10 @@ $lock = fopen('/tmp/btvs-migrations.lock', 'c');
 if ($lock === false) {
     throw new RuntimeException('Unable to create the database migration lock.');
 }
-$migrationMarker = '/tmp/btvs-migrations-' . (getenv('VERCEL_GIT_COMMIT_SHA') ?: 'local') . '.done';
+$migrationFiles = glob(__DIR__ . '/../database/migrations/*.php') ?: [];
+$migrationHashes = array_map(fn (string $file) => hash_file('sha256', $file), $migrationFiles);
+$migrationFingerprint = hash('sha256', implode('', $migrationHashes));
+$migrationMarker = '/tmp/btvs-migrations-' . $migrationFingerprint . '.done';
 
 try {
     if (!flock($lock, LOCK_EX)) {
