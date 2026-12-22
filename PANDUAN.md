@@ -30,7 +30,7 @@ Import `database/sql/btvs_kos.sql` lewat phpMyAdmin, lalu lewati `php artisan mi
 - Pemilik: admin@btvs.test
 - Penghuni: budi@btvs.test
 
-## 7 fitur
+## 10 fitur
 1. Login/logout + hak akses berbasis peran (pemilik / penghuni)
 2. Dashboard (statistik pemilik, ringkasan penghuni)
 3. Manajemen kamar + status (kosong / terisi / perawatan)
@@ -38,8 +38,11 @@ Import `database/sql/btvs_kos.sql` lewat phpMyAdmin, lalu lewati `php artisan mi
 5. Data penghuni + KTP terpusat (membuat akun login, otomatis set status kamar)
 6. Keluhan: penghuni mengajukan & lihat riwayat; pemilik ubah status + tanggapan
 7. Pengumuman & tata tertib (kelola oleh pemilik, tampil di halaman publik & dashboard penghuni)
+8. Pendaftaran mandiri calon penghuni (akun dan profil dibuat otomatis tanpa harus bertemu pemilik; akun langsung dapat mengajukan kamar)
+9. Permohonan kamar (calon penghuni memilih kamar kosong, pemilik menyetujui/menolak; kamar baru berstatus terisi setelah disetujui)
+10. Tagihan dan pencatatan pembayaran bulanan (pemilik membuat tagihan dari tarif kamar, penghuni melihat riwayat, pemilik menandai pembayaran lunas)
 
 ## Catatan
-- Kode belum saya jalankan langsung (lingkungan saya tidak memiliki PHP), jadi jika ada error saat
-  `migrate`/`serve`, kirimkan pesan error-nya dan saya perbaiki.
+- Setelah menambahkan fitur, jalankan `php artisan migrate` agar tabel permohonan/pembayaran dan profil pendaftaran tersedia.
+- Jika memakai SQL manual, impor `database/sql/btvs_kos.sql` yang sudah mencakup tabel fitur baru.
 - Ubah password demo sebelum dipakai di hosting sungguhan.

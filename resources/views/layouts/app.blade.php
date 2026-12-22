@@ -22,9 +22,13 @@
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.kamar.index') }}">Kamar</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.penghuni.index') }}">Penghuni</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.keluhan.index') }}">Keluhan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.permohonan.index') }}">Permohonan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.pembayaran.index') }}">Pembayaran</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.pengumuman.index') }}">Pengumuman</a></li>
                     @else
                         <li class="nav-item"><a class="nav-link" href="{{ route('keluhan.index') }}">Keluhan Saya</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('permohonan.index') }}">Permohonan Kamar</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('pembayaran.index') }}">Pembayaran</a></li>
                     @endif
                 @endauth
             </ul>
@@ -35,7 +39,10 @@
                     <button class="btn btn-outline-light btn-sm">Keluar</button>
                 </form>
             @else
-                <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">Masuk</a>
+                <div class="d-flex gap-2">
+                    <a href="{{ route('login') }}" class="btn btn-outline-light btn-sm">Masuk</a>
+                    <a href="{{ route('register') }}" class="btn btn-light btn-sm">Daftar</a>
+                </div>
             @endauth
         </div>
     </div>

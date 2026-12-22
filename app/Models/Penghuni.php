@@ -26,4 +26,14 @@ class Penghuni extends Model
     {
         return $this->hasMany(Keluhan::class);
     }
+
+    public function permohonanKamar(): HasMany
+    {
+        return $this->hasMany(PermohonanKamar::class);
+    }
+
+    public function pembayaran(): HasMany
+    {
+        return $this->hasMany(Pembayaran::class);
+    }
 }

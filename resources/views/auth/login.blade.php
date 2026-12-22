@@ -19,6 +19,7 @@
                 <div class="form-check mb-3"><input class="form-check-input" type="checkbox" name="remember" id="r"><label class="form-check-label" for="r">Ingat saya</label></div>
                 <button class="btn btn-dark w-100">Masuk</button>
             </form>
+            <p class="text-center text-muted small mt-3 mb-0">Belum punya akun? <a href="{{ route('register') }}">Daftar sebagai penghuni</a></p>
             <hr><small class="text-muted">Demo: admin@btvs.test / password123</small>
         </div></div>
     </div>

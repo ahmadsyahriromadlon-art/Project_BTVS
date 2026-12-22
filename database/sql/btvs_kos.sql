@@ -4,7 +4,7 @@ CREATE DATABASE IF NOT EXISTS btvs_kos CHARACTER SET utf8mb4 COLLATE utf8mb4_uni
 USE btvs_kos;
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS pengumuman, keluhan, penghuni, kamar, users;
+DROP TABLE IF EXISTS pembayaran, permohonan_kamar, pengumuman, keluhan, penghuni, kamar, users;
 SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE users (
@@ -34,9 +34,9 @@ CREATE TABLE penghuni (
   kamar_id BIGINT UNSIGNED NULL,
   nama VARCHAR(100) NOT NULL,
   no_hp VARCHAR(20) NOT NULL,
-  no_ktp VARCHAR(20) NOT NULL,
+  no_ktp VARCHAR(20) NULL,
   foto_ktp VARCHAR(255) NULL,
-  tanggal_masuk DATE NOT NULL,
+  tanggal_masuk DATE NULL,
   created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (kamar_id) REFERENCES kamar(id) ON DELETE SET NULL
@@ -59,6 +59,33 @@ CREATE TABLE pengumuman (
   isi TEXT NOT NULL,
   jenis ENUM('pengumuman','tata_tertib') NOT NULL DEFAULT 'pengumuman',
   created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL
+) ENGINE=InnoDB;
+
+CREATE TABLE permohonan_kamar (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  penghuni_id BIGINT UNSIGNED NOT NULL,
+  kamar_id BIGINT UNSIGNED NOT NULL,
+  status ENUM('menunggu','diterima','ditolak') NOT NULL DEFAULT 'menunggu',
+  catatan TEXT NULL,
+  tanggapan TEXT NULL,
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL,
+  INDEX (kamar_id, status),
+  FOREIGN KEY (penghuni_id) REFERENCES penghuni(id) ON DELETE CASCADE,
+  FOREIGN KEY (kamar_id) REFERENCES kamar(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE pembayaran (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  penghuni_id BIGINT UNSIGNED NOT NULL,
+  bulan TINYINT UNSIGNED NOT NULL,
+  tahun SMALLINT UNSIGNED NOT NULL,
+  jumlah INT UNSIGNED NOT NULL,
+  jatuh_tempo DATE NOT NULL,
+  dibayar_pada TIMESTAMP NULL,
+  status ENUM('belum_dibayar','lunas') NOT NULL DEFAULT 'belum_dibayar',
+  created_at TIMESTAMP NULL, updated_at TIMESTAMP NULL,
+  UNIQUE KEY pembayaran_penghuni_periode_unique (penghuni_id, bulan, tahun),
+  FOREIGN KEY (penghuni_id) REFERENCES penghuni(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 -- Data awal (password semua akun: password123)

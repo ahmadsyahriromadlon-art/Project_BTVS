@@ -9,8 +9,12 @@
             <div class="fs-3 fw-bold">{{ $penghuni->kamar->nomor }}</div>
             <div>{{ $penghuni->kamar->tipe }} &middot; Rp {{ number_format($penghuni->kamar->harga,0,',','.') }}/bln</div>
             <small class="text-muted">Masuk: {{ $penghuni->tanggal_masuk->format('d M Y') }}</small>
-        @else <span class="text-muted">Belum terhubung dengan kamar.</span> @endif
-        <div class="mt-3"><a href="{{ route('keluhan.create') }}" class="btn btn-dark btn-sm">Ajukan Keluhan</a></div>
+        @else <span class="text-muted">Belum memiliki kamar. Ajukan kamar kosong dan tunggu persetujuan pemilik.</span> @endif
+        <div class="mt-3 d-flex flex-wrap gap-2">
+            @if(!$penghuni || !$penghuni->kamar)<a href="{{ route('permohonan.index') }}" class="btn btn-primary btn-sm">Pilih Kamar</a>@endif
+            <a href="{{ route('keluhan.create') }}" class="btn btn-dark btn-sm">Ajukan Keluhan</a>
+            <a href="{{ route('pembayaran.index') }}" class="btn btn-outline-dark btn-sm">Lihat Tagihan</a>
+        </div>
     </div></div></div>
     <div class="col-md-4"><div class="card"><div class="card-header">Keluhan Terakhir</div>
         <ul class="list-group list-group-flush">
