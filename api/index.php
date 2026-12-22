@@ -1,32 +1,17 @@
 <?php
 define('LARAVEL_START', microtime(true));
+putenv('APP_DEBUG=true');
+$_ENV['APP_DEBUG'] = $_SERVER['APP_DEBUG'] = 'true';
 
-$isVercel = getenv('VERCEL') === '1' || ($_SERVER['VERCEL'] ?? null) === '1';
-$dbConnection = strtolower((string) (
-    $_SERVER['DB_CONNECTION']
-    ?? $_ENV['DB_CONNECTION']
-    ?? getenv('DB_CONNECTION')
-    ?: ''
-));
-
-if ($isVercel && ($dbConnection === '' || $dbConnection === 'sqlite')) {
-    http_response_code(500);
-    throw new RuntimeException(
-        'Vercel requires a persistent database. Configure DB_CONNECTION=mysql and the DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, and DB_PASSWORD environment variables.'
-    );
+$src = __DIR__ . '/../database/database.sqlite';
+$dst = '/tmp/database.sqlite';
+if (!file_exists($dst) && file_exists($src)) {
+    copy($src, $dst);
 }
-
-if ($dbConnection === '' || $dbConnection === 'sqlite') {
-    $src = __DIR__ . '/../database/database.sqlite';
-    $dst = '/tmp/database.sqlite';
-    if (!file_exists($dst) && file_exists($src)) {
-        copy($src, $dst);
-    }
-    putenv('DB_CONNECTION=sqlite');
-    putenv("DB_DATABASE=$dst");
-    $_ENV['DB_CONNECTION'] = $_SERVER['DB_CONNECTION'] = 'sqlite';
-    $_ENV['DB_DATABASE'] = $_SERVER['DB_DATABASE'] = $dst;
-}
+putenv('DB_CONNECTION=sqlite');
+putenv("DB_DATABASE=$dst");
+$_ENV['DB_CONNECTION'] = $_SERVER['DB_CONNECTION'] = 'sqlite';
+$_ENV['DB_DATABASE'] = $_SERVER['DB_DATABASE'] = $dst;
 
 foreach (['framework/views', 'framework/cache/data', 'framework/sessions', 'logs'] as $dir) {
     if (!is_dir("/tmp/storage/$dir")) {
