@@ -1,4 +1,5 @@
 <?php
+define('LARAVEL_START', microtime(true));
 putenv('APP_DEBUG=true');
 $_ENV['APP_DEBUG'] = $_SERVER['APP_DEBUG'] = 'true';
 
@@ -18,4 +19,35 @@ foreach (['framework/views', 'framework/cache/data', 'framework/sessions', 'logs
     }
 }
 
-require __DIR__ . '/../public/index.php';
+$lock = fopen('/tmp/btvs-migrations.lock', 'c');
+if ($lock === false) {
+    throw new RuntimeException('Unable to create the database migration lock.');
+}
+$migrationMarker = '/tmp/btvs-migrations-' . (getenv('VERCEL_GIT_COMMIT_SHA') ?: 'local') . '.done';
+
+try {
+    if (!flock($lock, LOCK_EX)) {
+        throw new RuntimeException('Unable to lock the database for migrations.');
+    }
+
+    if (!is_file($migrationMarker)) {
+        require_once __DIR__ . '/../vendor/autoload.php';
+        $app = require __DIR__ . '/../bootstrap/app.php';
+        $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
+        $output = new Symfony\Component\Console\Output\BufferedOutput();
+        $exitCode = $kernel->call('migrate', ['--force' => true, '--no-interaction' => true], $output);
+
+        if ($exitCode !== 0) {
+            throw new RuntimeException('Database migrations failed: ' . $output->fetch());
+        }
+
+        file_put_contents($migrationMarker, 'done');
+    }
+} finally {
+    flock($lock, LOCK_UN);
+    fclose($lock);
+}
+
+require __DIR__ . '/../vendor/autoload.php';
+$app = require __DIR__ . '/../bootstrap/app.php';
+$app->handleRequest(Illuminate\Http\Request::capture());

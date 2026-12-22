@@ -44,5 +44,6 @@ Import `database/sql/btvs_kos.sql` lewat phpMyAdmin, lalu lewati `php artisan mi
 
 ## Catatan
 - Setelah menambahkan fitur, jalankan `php artisan migrate` agar tabel permohonan/pembayaran dan profil pendaftaran tersedia.
+- Deploy Vercel akan menjalankan migrasi Laravel saat cold start sebelum menerima request.
 - Jika memakai SQL manual, impor `database/sql/btvs_kos.sql` yang sudah mencakup tabel fitur baru.
 - Ubah password demo sebelum dipakai di hosting sungguhan.
